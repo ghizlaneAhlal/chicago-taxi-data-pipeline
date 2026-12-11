@@ -139,6 +139,10 @@ Le test d'intégration du tableau de bord vérifie le chargement des deux onglet
 docker compose exec -w /app/dashboard dashboard python -m unittest test_app -v
 ```
 
-## Arbitrages et améliorations
+## Arbitrages et perspectives
 
-SQLite et l'exécuteur séquentiel d'Airflow simplifient le lancement local. Les identifiants MinIO sont uniquement destinés à cette démonstration. Avec plus de temps : publication atomique par version de batch, stockage incrémental, contrôles de qualité plus complets, observabilité, secrets externes, PostgreSQL pour Airflow, moteur SQL persistant et tests d'intégration automatisés contre MinIO et l'API.
+Dans le temps imparti, j'ai privilégié une solution simple, reproductible et exécutable localement avec Docker Compose.
+
+SQLite et l'exécuteur séquentiel d'Airflow simplifient le lancement local. Les identifiants MinIO sont uniquement destinés à cette démonstration.
+
+Avec plus de temps, j'aimerais explorer un déploiement sur **Google Cloud Platform** : utiliser **Cloud Storage** pour le datalake, **Dataproc** pour les traitements PySpark et **BigQuery** pour exposer les données analytiques aux équipes BI. Cela permettrait également d'étudier les enjeux de passage à l'échelle, de sécurité et de supervision.
